@@ -1,14 +1,11 @@
-
-**`PROMPTS.md`**
-
-```markdown
 # AI Usage Log
 
-AI assistance was used for learning and planning the FairForm demo.
+AI assistance was used to help plan and build the FairForm hackathon demo.
 
-- Explained the decision-support task and the difference between requester claims and verified records.
-- Suggested a Flask setup and a basic local web form.
-- Helped plan paired demo cases for reject, approve, request_info, and escalate outcomes.
-- Reviewed expected demo results and suggested README content.
+- Explained the challenge requirements and how to distinguish customer claims from verified records.
+- Guided setup of a local Python virtual environment and Flask app.
+- Helped develop the demo decision logic for approve, reject, request_info, and escalate outcomes.
+- Suggested paired demo cases and reviewed their expected results.
+- Helped draft and format this README.
 
-All project code was added and edited by the project author.
+The project author created and edited the project files with AI guidance.
