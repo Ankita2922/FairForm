@@ -46,3 +46,8 @@ The paired TXN-204 and TXN-205 requests show that a verified exception changes t
 ## Privacy and limitations
 
 This prototype uses fictional hard-coded demo records stored in a JSON file. It has no customer database, does not persist submitted messages, does not contact a company, and does not issue refunds. Decisions are examples for a human reviewer, not real financial decisions.
+## Live demo
+
+Open FairForm: https://fairform.vercel.app/
+
+API documentation: https://fairform-api.vercel.app/docs
