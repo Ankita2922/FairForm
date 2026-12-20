@@ -1,0 +1,32 @@
+{
+  "policy": {
+    "id": "POL-14",
+    "refund_window_days": 14
+  },
+  "cases": {
+    "TXN-204": {
+      "purchase_day": 0,
+      "exception_status": "none",
+      "record_id": "TXN-204",
+      "exception_id": "EXC-204"
+    },
+    "TXN-205": {
+      "purchase_day": 0,
+      "exception_status": "verified",
+      "record_id": "TXN-205",
+      "exception_id": "EXC-205",
+      "extension_through_day": 21
+    },
+    "TXN-206": {
+      "purchase_day": 0,
+      "exception_status": "unavailable",
+      "record_id": "TXN-206"
+    },
+    "TXN-207": {
+      "purchase_day": 0,
+      "exception_status": "conflict",
+      "record_id": "TXN-207",
+      "exception_id": "EXC-207"
+    }
+  }
+}
