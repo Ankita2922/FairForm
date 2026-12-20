@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://fairform-api.vercel.app";
 
 function App() {
   const [caseId, setCaseId] = useState("");
@@ -14,18 +14,12 @@ function App() {
     event.preventDefault();
     setLoading(true);
     setResult(null);
-
     try {
-      const response = await fetch(`${API_BASE_URL}/review`, {
+      const response = await fetch(API_BASE_URL + "/review", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          case_id: caseId,
-          transaction_id: transactionId.trim(),
-          message,
-        }),
+        body: JSON.stringify({ case_id: caseId, transaction_id: transactionId.trim(), message }),
       });
-
       if (!response.ok) throw new Error("API request failed");
       setResult(await response.json());
     } catch {
@@ -35,7 +29,7 @@ function App() {
         reason_code: "API_UNAVAILABLE",
         evidence_ids: [],
         missing_fields: [],
-        explanation: "Could not reach the local FastAPI server. Check that it is running.",
+        explanation: "Could not reach the demo API. Please try again in a moment.",
       });
     } finally {
       setLoading(false);
@@ -48,53 +42,23 @@ function App() {
         <a className="brand" href="/">FairForm</a>
         <span className="tag">Fictional demo</span>
       </header>
-
       <section className="intro">
         <p className="eyebrow">DECISION SUPPORT · SIMULATION ONLY</p>
         <h1>Refund requests, reviewed fairly.</h1>
-        <p className="lead">
-          Compare a customer request with fictional policy and demo records.
-          Customer statements are claims, not verified evidence.
-        </p>
+        <p className="lead">Compare a customer request with fictional policy and demo records. Customer statements are claims, not verified evidence.</p>
       </section>
-
       <div className="columns">
         <section className="card">
           <h2>Review a request</h2>
           <form onSubmit={reviewRequest}>
             <label htmlFor="caseId">Case ID</label>
-            <input
-              id="caseId"
-              required
-              value={caseId}
-              onChange={(event) => setCaseId(event.target.value)}
-              placeholder="e.g. CASE-204"
-            />
-
+            <input id="caseId" required value={caseId} onChange={(event) => setCaseId(event.target.value)} placeholder="e.g. CASE-204" />
             <label htmlFor="transactionId">Transaction ID</label>
-            <input
-              id="transactionId"
-              required
-              value={transactionId}
-              onChange={(event) => setTransactionId(event.target.value)}
-              placeholder="e.g. TXN-204"
-            />
-
+            <input id="transactionId" required value={transactionId} onChange={(event) => setTransactionId(event.target.value)} placeholder="e.g. TXN-204" />
             <label htmlFor="message">Customer message</label>
-            <textarea
-              id="message"
-              required
-              rows="4"
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-              placeholder="Describe the refund request"
-            />
-
-            <button type="submit" disabled={loading}>
-              {loading ? "Reviewing..." : "Review request"}
-            </button>
+            <textarea id="message" required rows="4" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Describe the refund request" />
+            <button type="submit" disabled={loading}>{loading ? "Reviewing..." : "Review request"}</button>
           </form>
-
           {result && (
             <section className="result" aria-live="polite">
               <p className="eyebrow">SIMULATED REVIEW RESULT</p>
@@ -107,7 +71,6 @@ function App() {
             </section>
           )}
         </section>
-
         <aside className="card">
           <h2>Demo records</h2>
           <ul>
@@ -116,19 +79,11 @@ function App() {
             <li><strong>TXN-206</strong> — register unavailable: request info</li>
             <li><strong>TXN-207</strong> — conflicting records: escalate</li>
           </ul>
-
           <h2>Privacy &amp; safety</h2>
-          <p className="small">
-            This demo uses fictional records. Do not enter real names, contact
-            details, payment data, or other sensitive information. No refund is
-            issued and no company is contacted.
-          </p>
+          <p className="small">This demo uses fictional records. Do not enter real names, contact details, payment data, or other sensitive information. No refund is issued and no company is contacted.</p>
         </aside>
       </div>
-
-      <footer>
-        FairForm is a hackathon prototype. A human reviewer makes real-world decisions.
-      </footer>
+      <footer>FairForm is a hackathon prototype. A human reviewer makes real-world decisions.</footer>
     </main>
   );
 }
